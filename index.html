@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portail étudiant L'INSTI</title>
+  <style>
+    :root{
+      --bg1: #ff9a9e;
+      --bg2: #fad0c4;
+      --accent: #5eead4;
+      --card: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.12);
+      --text: #0f172a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--text);
+      background: linear-gradient(135deg,var(--bg1), var(--bg2));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      overflow-y:auto;
+    }
+
+    /* container */
+    .site{
+      width:100%;
+      max-width:1100px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(10,10,20,0.15);
+      overflow:hidden;
+      backdrop-filter: blur(6px) saturate(120%);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      min-height:640px;
+    }
+
+    @media (max-width:900px){
+      .site{grid-template-columns:1fr; max-width:760px;}
+    }
+
+    /* left animated hero */
+    .hero{
+      padding:40px; position:relative; overflow:hidden;
+    }
+    .logo{
+      display:flex; gap:12px; align-items:center; font-weight:700; font-size:18px;
+    }
+    .logo .mark{
+      width:44px; height:44px; border-radius:10px; display:grid; place-items:center;
+      background: linear-gradient(135deg,#6ee7b7,#60a5fa);
+      color:white; font-weight:800; box-shadow:0 6px 18px rgba(16,24,40,0.12);
+    }
+
+    h1{font-size:34px; margin:18px 0 10px; line-height:1.05}
+    p.lead{margin:0 0 22px; opacity:0.95}
+
+    /* animated ribbons */
+    .ribbon{position:absolute; width:260px; height:260px; border-radius:50%; filter:blur(28px); opacity:0.38; transform:translateZ(0);}
+    .r1{right:-80px; top:-40px; background:linear-gradient(90deg,#7c3aed,#06b6d4); animation:float 6s ease-in-out infinite;}
+    .r2{left:-100px; bottom:-60px; width:300px; height:300px; background:linear-gradient(90deg,#f97316,#f43f5e); animation:float 8s ease-in-out infinite reverse;}
+    @keyframes float{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}100%{transform:translateY(0) rotate(0)}}
+
+    /* callouts */
+    .features{display:flex; gap:12px; flex-wrap:wrap; margin-top:24px}
+    .chip{background:var(--card); padding:10px 12px; border-radius:12px; box-shadow:0 6px 18px rgba(12,18,34,0.06); font-weight:600}
+
+    /* register card */
+    .panel{
+      padding:22px; margin:16px 0; border-radius:12px; background:var(--card);
+      box-shadow:0 8px 22px rgba(12,18,34,0.06);
+    }
+    label{display:block; font-size:13px; margin-bottom:6px}
+    input[type=text], input[type=email], select{width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(12,18,34,0.06);}
+    .row{display:flex; gap:10px}
+    .row .col{flex:1}
+    .btn{display:inline-block; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer; border:none}
+    .btn-primary{background:linear-gradient(90deg,#7c3aed,#06b6d4); color:white}
+    .btn-ghost{background:transparent; border:2px solid rgba(15,23,42,0.06)}
+
+    /* right column - messaging */
+    .aside{background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); padding:24px; min-width:320px}
+    .messages{height:420px; overflow:auto; padding:8px; border-radius:10px; background:var(--glass); margin-bottom:12px}
+    .msg{background:rgba(255,255,255,0.9); padding:12px; border-radius:10px; margin-bottom:10px; box-shadow:0 6px 12px rgba(12,18,34,0.05)}
+    .meta{font-size:12px; opacity:0.6}
+
+    /* small animation for new message */
+    .msg.new{animation:pop 280ms ease-out}
+    @keyframes pop{0%{transform:scale(0.96); opacity:0}100%{transform:scale(1); opacity:1}}
+
+    footer.small{font-size:12px; opacity:0.7; text-align:center; margin-top:8px}
+
+    /* badges and status */
+    .user-badge{display:inline-block; padding:6px 10px; border-radius:999px; font-weight:700; background:linear-gradient(90deg,#60a5fa,#5eead4); color:white}
+
+    /* subtle floating dots (decor) */
+    .dots{position:absolute; inset:0; pointer-events:none}
+    .dot{position:absolute; width:8px; height:8px; border-radius:50%; background:white; opacity:0.07}
+
+  </style>
+</head>
+<body>
+  <div class="site" id="app">
+    <div class="hero">
+      <div class="ribbon r1"></div>
+      <div class="ribbon r2"></div>
+      <div class="dots">
+        <span class="dot" style="left:10%;top:16%;"></span>
+        <span class="dot" style="left:25%;top:62%;"></span>
+        <span class="dot" style="left:62%;top:40%;"></span>
+      </div>
+
+      <div class="logo"><div class="mark">LI</div><div>L'INSTI - Portail étudiant</div></div>
+      <h1>Inscris-toi et discute avec tes camarades</h1>
+      <p class="lead">Page d'accueil animée et colorée — créez un profil, puis rendez-vous dans la messagerie publique où tout le monde peut lire et répondre.</p>
+
+      <div class="features">
+        <div class="chip">Inscription rapide</div>
+        <div class="chip">Messagerie publique</div>
+        <div class="chip">Données locales (demo)</div>
+      </div>
+
+      <div class="panel" style="margin-top:26px;">
+        <form id="registerForm">
+          <div style="display:flex; gap:12px; align-items:center; justify-content:space-between;">
+            <strong>Créer un profil étudiant</strong>
+            <div class="user-badge" id="currentUserLabel">Invité</div>
+          </div>
+          <div style="height:12px"></div>
+
+          <label for="fullname">Nom complet</label>
+          <input id="fullname" type="text" placeholder="Ex: Amina ADE" required />
+
+          <div style="height:10px"></div>
+          <label for="email">Email (institut)</label>
+          <input id="email" type="email" placeholder="prenom.nom@linsti.edu" required />
+
+          <div style="height:10px"></div>
+          <div class="row">
+            <div class="col">
+              <label for="faculty">Filière</label>
+              <select id="faculty">
+                <option>Génie Civil</option>
+                <option>Génie Électrique</option>
+                <option>Informatique</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="col">
+              <label for="year">Année</label>
+              <select id="year">
+                <option>1ère</option>
+                <option>2ème</option>
+                <option>3ème</option>
+                <option>Master</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-primary" type="submit">S'inscrire</button>
+            <button id="logoutBtn" class="btn btn-ghost" type="button">Se déconnecter</button>
+          </div>
+        </form>
+      </div>
+
+      <p style="opacity:0.9; font-size:13px">Astuce: les données sont conservées dans votre navigateur (localStorage). Pour partager entre élèves réels il faut un backend.</p>
+
+    </div>
+
+    <aside class="aside">
+      <div style="display:flex; gap:10px; align-items:center; justify-content:space-between;">
+        <strong>Messagerie publique</strong>
+        <small id="loggedInAs" style="opacity:0.8">Non connecté</small>
+      </div>
+
+      <div class="messages panel" id="messagesBox" aria-live="polite" tabindex="0">
+        <!-- messages inserted here -->
+      </div>
+
+      <form id="msgForm">
+        <label for="msgText">Nouveau message</label>
+        <textarea id="msgText" rows="3" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(12,18,34,0.06)" placeholder="Tape ton message..." required></textarea>
+        <div style="height:8px"></div>
+        <div style="display:flex; gap:8px; align-items:center; justify-content:space-between;">
+          <div style="font-size:12px; opacity:0.8">Tout le monde peut voir ce qui est posté</div>
+          <div>
+            <button class="btn btn-primary" type="submit">Envoyer</button>
+          </div>
+        </div>
+      </form>
+
+      <div style="height:12px"></div>
+      <button id="clearBtn" class="btn btn-ghost">Effacer messages (local)</button>
+      <div class="small" style="height:8px"></div>
+      <footer class="small">Prototype — données locales. Pour mettre en production : backend + authentification.</footer>
+    </aside>
+  </div>
+
+  <script>
+    // Simple client-only app storing users & messages in localStorage
+    const LS_USER_KEY = 'linsti_user_v1';
+    const LS_MSG_KEY = 'linsti_messages_v1';
+
+    const registerForm = document.getElementById('registerForm');
+    const fullname = document.getElementById('fullname');
+    const email = document.getElementById('email');
+    const faculty = document.getElementById('faculty');
+    const year = document.getElementById('year');
+    const currentUserLabel = document.getElementById('currentUserLabel');
+    const loggedInAs = document.getElementById('loggedInAs');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    const msgForm = document.getElementById('msgForm');
+    const msgText = document.getElementById('msgText');
+    const messagesBox = document.getElementById('messagesBox');
+    const clearBtn = document.getElementById('clearBtn');
+
+    function loadUser(){
+      try{
+        const raw=localStorage.getItem(LS_USER_KEY);
+        return raw? JSON.parse(raw): null;
+      }catch(e){return null}
+    }
+    function saveUser(u){ localStorage.setItem(LS_USER_KEY, JSON.stringify(u)); }
+    function removeUser(){ localStorage.removeItem(LS_USER_KEY); }
+
+    function loadMessages(){
+      try{ const raw = localStorage.getItem(LS_MSG_KEY); return raw? JSON.parse(raw): []; } catch(e){return []}
+    }
+    function saveMessages(arr){ localStorage.setItem(LS_MSG_KEY, JSON.stringify(arr)); }
+
+    function renderUser(){
+      const u = loadUser();
+      if(u){
+        currentUserLabel.textContent = u.fullname.split(' ')[0];
+        loggedInAs.textContent = 'Connecté: ' + u.fullname + ' • ' + u.faculty + ' • ' + u.year;
+      } else {
+        currentUserLabel.textContent = 'Invité';
+        loggedInAs.textContent = 'Non connecté';
+      }
+    }
+
+    function renderMessages(scrollBottom=true){
+      const msgs = loadMessages();
+      messagesBox.innerHTML = '';
+      if(msgs.length===0){
+        messagesBox.innerHTML = '<div style="opacity:0.7; padding:18px;">Aucun message — soyez le premier !</div>';
+        return;
+      }
+      msgs.forEach(m=>{
+        const el = document.createElement('div');
+        el.className='msg';
+        const who = document.createElement('div'); who.style.fontWeight='800'; who.textContent = m.fromName + ' • ' + m.faculty + ' • ' + m.year;
+        const text = document.createElement('div'); text.style.marginTop='6px'; text.textContent = m.text;
+        const meta = document.createElement('div'); meta.className='meta'; meta.textContent = new Date(m.t).toLocaleString();
+        el.appendChild(who); el.appendChild(text); el.appendChild(meta);
+        messagesBox.appendChild(el);
+      });
+      if(scrollBottom) messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    registerForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const nameVal = fullname.value.trim();
+      const emailVal = email.value.trim();
+      if(!nameVal || !emailVal){ alert('Complétez le nom et l\'email.'); return; }
+      const user = {fullname: nameVal, email: emailVal, faculty: faculty.value, year: year.value, created: Date.now()};
+      saveUser(user);
+      renderUser();
+      alert('Inscription réussie — vous êtes connecté en local.');
+    });
+
+    logoutBtn.addEventListener('click', ()=>{
+      removeUser(); renderUser();
+      alert('Déconnecté. L\'inscription reste dans localStorage jusqu\'à suppression manuelle.');
+    });
+
+    msgForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const text = msgText.value.trim();
+      if(!text) return;
+      const user = loadUser();
+      const name = user ? user.fullname : 'Invité';
+      const facultyVal = user ? user.faculty : '—';
+      const yearVal = user ? user.year : '—';
+      const msgs = loadMessages();
+      const newMsg = {id:Date.now()+Math.random(), fromName:name, faculty:facultyVal, year:yearVal, text:text, t:Date.now()};
+      msgs.push(newMsg);
+      saveMessages(msgs);
+      msgText.value = '';
+      renderMessages(true);
+      // tiny highlight for last message
+      const last = messagesBox.lastElementChild;
+      if(last){ last.classList.add('new'); setTimeout(()=> last.classList.remove('new'), 900); }
+    });
+
+    clearBtn.addEventListener('click', ()=>{
+      if(!confirm('Effacer localement tous les messages ? (cela supprime seulement les messages de ce navigateur)')) return;
+      localStorage.removeItem(LS_MSG_KEY); renderMessages();
+    });
+
+    // init demo data if empty (optional)
+    (function init(){
+      if(!localStorage.getItem(LS_MSG_KEY)){
+        const demo = [
+          {id:1, fromName:'Admin L\'INSTI', faculty:'Administration', year:'—', text:'Bienvenue sur la messagerie publique de L\'INSTI !', t: Date.now()-1000*60*60},
+          {id:2, fromName:'Moussa K.', faculty:'Génie Civil', year:'2ème', text:'Salut tout le monde, quelqu\'un a le plan du TP de béton ?', t: Date.now()-1000*60*30}
+        ];
+        saveMessages(demo);
+      }
+      renderUser(); renderMessages(false);
+    })();
+
+    // small keyboard shortcut: press / to focus message textarea
+    window.addEventListener('keydown', e=>{ if(e.key === '/'){ e.preventDefault(); msgText.focus(); } });
+
+  </script>
+</body>
+</html>
